@@ -60,3 +60,6 @@
 .generell { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 14px; }
 .generell summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 14px; }
 .generell summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Annonse midt i bedriftsrutenettet: tar hele raden */
+.annonseRad { grid-column: 1 / -1; min-width: 0; }

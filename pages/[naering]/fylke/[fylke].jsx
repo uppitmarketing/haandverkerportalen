@@ -5,6 +5,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import Layout from '../../../components/Layout';
 import BedriftKort from '../../../components/BedriftKort';
+import AdSenseEnhet from '../../../components/AdSenseEnhet';
 import { KOMMUNER, getNaeringBySlug, getKommunerIFylkeForNaering, getStorsteBedrifterForKommuner } from '../../../lib/db';
 import { getFylkeBySlug } from '../../../lib/fylker';
 import { getBransjeFlertall } from '../../../lib/bransjeInnsikt';
@@ -135,6 +136,8 @@ export default function FylkeSide({ naering, fylke, kommuner, antallKommunerTota
         </div>
       </section>
 
+      {total >= 5 && <div className="container"><AdSenseEnhet type="display" /></div>}
+
       {storste.length > 0 && (
         <section className={styles.bedrifterSection}>
           <div className="container">
@@ -173,6 +176,7 @@ export default function FylkeSide({ naering, fylke, kommuner, antallKommunerTota
           </div>
         </div>
       </section>
+      {total >= 5 && <div className="container"><AdSenseEnhet type="display" /></div>}
     </Layout>
   );
 }

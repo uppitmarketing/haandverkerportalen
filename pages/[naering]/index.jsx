@@ -2,6 +2,7 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import Layout from '../../components/Layout';
+import AdSenseEnhet from '../../components/AdSenseEnhet';
 import { NAERINGSKODER, KOMMUNER, getNaeringBySlug, getAntallPerNaering, getKommunerRangertForNaering } from '../../lib/db';
 import { FYLKER } from '../../lib/fylker';
 import { getBransjeInnsikt, getBransjeFlertall } from '../../lib/bransjeInnsikt';
@@ -140,6 +141,8 @@ export default function NaeringIndexSide({ naering, kommuner, populaereKommuner,
           </div>
         </div>
       </div>
+
+      <div className="container"><AdSenseEnhet type="display" /></div>
 
       <section className={styles.seoTekst}>
         <div className="container--narrow">

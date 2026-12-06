@@ -1,9 +1,11 @@
 // pages/[naering]/[kommune].jsx
+import { Fragment } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import Layout from '../../components/Layout';
 import BedriftKort from '../../components/BedriftKort';
 import Annonse from '../../components/Annonse';
+import AdSenseEnhet from '../../components/AdSenseEnhet';
 import AnnonseGuleholmen from '../../components/AnnonseGuleholmen';
 import { NAERINGSKODER, KOMMUNER, getBedrifterByKategoriOgKommune, getNaeringBySlug, getKommunerRangertForNaering } from '../../lib/db';
 import { getAnnonsorForBransje } from '../../lib/annonsorer';
@@ -46,6 +48,9 @@ export default function KategoriSide({ bedrifter, naering, kommune, fylke, total
   const tittel = `${tittelNavn} i ${kommune}`;
   const synonymForklaring = getBransjeSynonymer(naering.slug).forklaring;
   const tettsteder = finnTettsteder(bedrifter, kommune);
+  // Egne annonser bare på sider med nok innhold (AdSense-reglene), og ikke på tomme sider
+  const visAnnonser = total >= 5;
+  const annonseMidtILista = visAnnonser && bedrifter.length > 12;
   const tall = lagKommuneTall({ bedrifter, total, kommune, fylke, flertall: getBransjeFlertall(naering.slug, naering.visningsnavn), rang });
   const kommuneSlugUrl = kommune.toLowerCase().replace(/\s/g, '-');
   const innsikt = getBransjeInnsikt(naering.slug);
@@ -218,8 +223,13 @@ export default function KategoriSide({ bedrifter, naering, kommune, fylke, total
           </div>
           {bedrifter.length > 0 ? (
             <div className={styles.grid}>
-              {bedrifter.map(b => (
-                <BedriftKort key={b.organisasjonsnummer} bedrift={b} />
+              {bedrifter.map((b, i) => (
+                <Fragment key={b.organisasjonsnummer}>
+                  <BedriftKort bedrift={b} />
+                  {annonseMidtILista && i === 8 && (
+                    <div className={styles.annonseRad}><AdSenseEnhet type="display" /></div>
+                  )}
+                </Fragment>
               ))}
             </div>
           ) : (
@@ -227,6 +237,10 @@ export default function KategoriSide({ bedrifter, naering, kommune, fylke, total
           )}
         </div>
       </section>
+
+      {visAnnonser && !annonseMidtILista && (
+        <div className="container"><AdSenseEnhet type="display" /></div>
+      )}
 
       <section className={styles.seoTekst}>
         <div className="container--narrow">
@@ -285,6 +299,10 @@ export default function KategoriSide({ bedrifter, naering, kommune, fylke, total
           </div>
         </div>
       </section>
+
+      {visAnnonser && (
+        <div className="container"><AdSenseEnhet type="display" /></div>
+      )}
 
       {relevanteArtikler.length > 0 && (
         <section className={styles.relaterte}>

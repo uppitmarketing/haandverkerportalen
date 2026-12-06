@@ -2,6 +2,7 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import Layout from '../../components/Layout';
+import AdSenseEnhet from '../../components/AdSenseEnhet';
 import { ARTIKLER, getArtikkelBySlug, getAlleArtikkelSlugs } from '../../lib/artikler';
 import { getNaeringBySlug } from '../../lib/db';
 import { safeJsonLd } from '../../lib/jsonLd';
@@ -100,6 +101,7 @@ export default function ArtikkelSide({ artikkel }) {
         <div className="container--narrow">
           {artikkel.seksjoner.map((seksjon, i) => (
             <div key={i}>
+              {i === 2 && artikkel.seksjoner.length >= 4 && <AdSenseEnhet type="artikkel" />}
               <h2>{seksjon.heading}</h2>
               {seksjon.avsnitt?.map((p, j) => <p key={j}>{p}</p>)}
               {seksjon.liste && (
@@ -130,6 +132,8 @@ export default function ArtikkelSide({ artikkel }) {
           )}
         </div>
       </article>
+
+      <div className="container--narrow"><AdSenseEnhet type="display" /></div>
 
       <section className={styles.faq}>
         <div className="container--narrow">
