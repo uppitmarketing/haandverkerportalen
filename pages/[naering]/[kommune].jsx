@@ -49,7 +49,8 @@ export default function KategoriSide({ bedrifter, naering, kommune, fylke, total
   const synonymForklaring = getBransjeSynonymer(naering.slug).forklaring;
   const tettsteder = finnTettsteder(bedrifter, kommune);
   // Egne annonser bare på sider med nok innhold (AdSense-reglene), og ikke på tomme sider
-  const visAnnonser = total >= 5;
+  // Heller ikke når en betalende annonsør har plassen (lovet eksklusiv synlighet)
+  const visAnnonser = total >= 5 && !annonsor;
   const annonseMidtILista = visAnnonser && bedrifter.length > 12;
   const tall = lagKommuneTall({ bedrifter, total, kommune, fylke, flertall: getBransjeFlertall(naering.slug, naering.visningsnavn), rang });
   const kommuneSlugUrl = kommune.toLowerCase().replace(/\s/g, '-');

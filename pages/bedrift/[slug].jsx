@@ -153,7 +153,7 @@ export default function BedriftSide({ bedrift, relaterte, annonsor, kontekst }) 
 
   // Bransjeblokk (testgruppe): FAQ-en vises i blokken og tas med i samme FAQPage-schema
   // Ingen tredjepartsannonser på fremhevede profiler (betalende kunder) eller på sider vi har satt noindex
-  const visAdsense = !bedrift.er_fremhevet && !ikkeDsb && !ikkeFgass;
+  const visAdsense = !bedrift.er_fremhevet && !ikkeDsb && !ikkeFgass && !annonsor;
   const bransjeBlokk = naering ? hentBransjeBlokk(naering.slug, bedrift.organisasjonsnummer) : null;
   const faqForSchema = [...faq, ...(bransjeBlokk ? bransjeBlokk.faq : [])];
 
