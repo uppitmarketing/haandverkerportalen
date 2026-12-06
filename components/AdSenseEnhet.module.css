@@ -1,5 +1,7 @@
 /* components/AdSenseEnhet.module.css */
-.boks { margin: 28px 0; min-width: 0; overflow: hidden; }
+/* Ingen overflow: hidden her - på mobil gjør AdSense annonsen full bredde med negativ margin,
+   og klipper vi boksen forsvinner annonsen. Siden hindres i å bli bredere via annonsens egen bredde. */
+.boks { margin: 28px 0; min-width: 0; }
 .merke {
   display: block; margin-bottom: 6px;
   font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted);

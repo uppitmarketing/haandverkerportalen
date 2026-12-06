@@ -26,12 +26,17 @@ export default function AdSenseEnhet({ type = 'display', className = '' }) {
     const boks = boksRef.current;
     if (!iProduksjon || !boks || typeof IntersectionObserver === 'undefined') return;
     const ins = boks.querySelector('ins');
+    let tidsavbrudd = null;
 
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || harSendt.current) return;
       harSendt.current = true;
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* blokkert av annonseblokkerer */ }
       observer.disconnect();
+      // Kommer det ingen annonse (blokkert, ikke fylt, eller bare sent), fjern den tomme boksen
+      tidsavbrudd = setTimeout(() => {
+        if (ins && !ins.querySelector('iframe')) setSkjult(true);
+      }, 10000);
     }, { rootMargin: '300px 0px' });
     observer.observe(boks);
 
@@ -41,7 +46,7 @@ export default function AdSenseEnhet({ type = 'display', className = '' }) {
     });
     if (ins && status) status.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
 
-    return () => { observer.disconnect(); status?.disconnect(); };
+    return () => { observer.disconnect(); status?.disconnect(); if (tidsavbrudd) clearTimeout(tidsavbrudd); };
   }, [iProduksjon]);
 
   if (!iProduksjon || skjult) return null;
