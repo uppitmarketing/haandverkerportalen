@@ -4,7 +4,8 @@ import { useRouter } from 'next/router';
 import Layout from '../../components/Layout';
 import BedriftKort from '../../components/BedriftKort';
 import Annonse from '../../components/Annonse';
-import { getBedriftBySlug, getRelaterteBedrifter, getNaeringByKode, getAlleBedriftSlugs, getBedrifterForKontekst } from '../../lib/db';
+import { getBedriftBySlug, getRelaterteBedrifter, getNaeringByKode, getAlleBedriftSlugs, getBedrifterForKontekst, getRegnskapForBedrift } from '../../lib/db';
+import Nokkeltall from '../../components/Nokkeltall';
 import { lagKontekst } from '../../lib/bedriftKontekst';
 import { getAnnonsorForBransje } from '../../lib/annonsorer';
 import styles from '../../styles/Bedrift.module.css';
@@ -33,7 +34,7 @@ const SCHEMA_TYPE = {
   '43.410': 'RoofingContractor',
 };
 
-export default function BedriftSide({ bedrift, relaterte, annonsor, kontekst }) {
+export default function BedriftSide({ bedrift, relaterte, annonsor, kontekst, regnskap = [] }) {
   const router = useRouter();
 
   if (router.isFallback) {
@@ -394,6 +395,12 @@ export default function BedriftSide({ bedrift, relaterte, annonsor, kontekst }) 
               </dl>
             </div>
 
+            {regnskap.length > 0 && (
+              <div className={styles.seksjonNokkeltall}>
+                <Nokkeltall regnskap={regnskap} bedriftsnavn={bedrift.navn} />
+              </div>
+            )}
+
             {bedrift.sentral_godkjenning && (
               <details className={`${styles.boks} ${styles.seksjonKvalifikasjoner} ${styles.kvalBoks}`}>
                 <summary className={styles.kvalSummary}>
@@ -591,8 +598,10 @@ export async function getStaticProps({ params }) {
     ? lagKontekst(bedrift, peers, getBransjeFlertall(naering.slug, naering.visningsnavn))
     : null;
 
+  const regnskap = await getRegnskapForBedrift(bedrift.organisasjonsnummer);
+
   return {
-    props: { bedrift, relaterte, annonsor, kontekst },
+    props: { bedrift, relaterte, annonsor, kontekst, regnskap },
     revalidate: 86400,
   };
 }

@@ -1,0 +1,16 @@
+/* components/Nokkeltall.module.css */
+.boks { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 24px; min-width: 0; }
+.tittel { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.setning { font-size: 14px; line-height: 1.6; color: var(--ink-2); margin: 0 0 14px; }
+.tabellRamme { overflow-x: auto; }
+.tabell { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabell th, .tabell td { padding: 9px 0; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; color: var(--ink-2); }
+.tabell tbody th { color: var(--ink-3); padding-right: 16px; }
+.tabell thead th { font-size: 12px; font-weight: 700; color: var(--ink); border-bottom-color: var(--ink-3); }
+.tabell tbody tr:last-child th, .tabell tbody tr:last-child td { border-bottom: none; }
+.tall { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px !important; }
+.tabell td.tall { color: var(--ink); font-weight: 500; }
+.kilde { font-size: 12px; line-height: 1.55; color: var(--ink-3); margin: 12px 0 0; }
+.kilde a { color: var(--accent); }
+.skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 480px) { .boks { padding: 18px 16px; } }
