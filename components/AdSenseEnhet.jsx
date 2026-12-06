@@ -11,7 +11,7 @@ import styles from './AdSenseEnhet.module.css';
 
 const KLIENT = 'ca-pub-9249383328418004';
 const ENHETER = {
-  display: { slot: '3802211186', minHoyde: 280 },
+  display: { slot: '3802211186', minHoyde: 250 },
   artikkel: { slot: '8862966171', minHoyde: 250 },
 };
 
@@ -56,12 +56,14 @@ export default function AdSenseEnhet({ type = 'display', className = '' }) {
       <span className={styles.merke}>Annonse</span>
       <ins
         className="adsbygoogle"
-        style={{ display: 'block', ...(type === 'artikkel' ? { textAlign: 'center' } : {}) }}
+        style={{ display: 'block', textAlign: 'center' }}
         data-ad-client={KLIENT}
         data-ad-slot={enhet.slot}
         {...(type === 'artikkel'
           ? { 'data-ad-layout': 'in-article', 'data-ad-format': 'fluid' }
-          : { 'data-ad-format': 'auto', 'data-full-width-responsive': 'true' })}
+          // Rektangel (300x250 / 336x280) har best etterspørsel. «auto» med full bredde ga en uvanlig
+          // 375x375-størrelse på mobil som ikke ble fylt.
+          : { 'data-ad-format': 'rectangle', 'data-full-width-responsive': 'false' })}
       />
     </aside>
   );
