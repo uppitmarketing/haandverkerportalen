@@ -4,9 +4,6 @@ import { useRouter } from 'next/router';
 import Layout from '../../components/Layout';
 import BedriftKort from '../../components/BedriftKort';
 import Annonse from '../../components/Annonse';
-import AnnonseBww from '../../components/AnnonseBww';
-import AnnonseToolsinvent from '../../components/AnnonseToolsinvent';
-import AnnonseGuleholmen from '../../components/AnnonseGuleholmen';
 import { getBedriftBySlug, getRelaterteBedrifter, getNaeringByKode, getAlleBedriftSlugs, getBedrifterForKontekst } from '../../lib/db';
 import { lagKontekst } from '../../lib/bedriftKontekst';
 import { getAnnonsorForBransje } from '../../lib/annonsorer';
@@ -67,8 +64,6 @@ export default function BedriftSide({ bedrift, relaterte, annonsor, kontekst }) 
   // med Better WorkWear på disse sidene i stedet for å legges ved siden av -
   // delt etter organisasjonsnummer sin paritet, slik at hver bedrift alltid
   // viser samme annonse (stabilt på tvers av sidevisninger og ISR-cacher).
-  const TOOLSINVENT_BRANSJER = ['elektriker', 'rorlegger'];
-  const visToolsinvent = TOOLSINVENT_BRANSJER.includes(naering?.slug) && Number(bedrift.organisasjonsnummer) % 2 === 0;
 
   // Fagområdet alene (ikke funksjon/tiltaksklasse) er nok til å fungere som
   // en gjenkjennelig USP-badge ved siden av firmanavnet - fjerner duplikater
@@ -444,11 +439,13 @@ export default function BedriftSide({ bedrift, relaterte, annonsor, kontekst }) 
               <Kart adresse={bedrift.adresse} postnummer={bedrift.postnummer} poststed={bedrift.poststed} />
             </div>
 
-            <div className={styles.seksjonAnnonseBred}>
-              {annonsor
-                ? <Annonse annonsor={annonsor} variant="bred" bransjeSlug={naering?.slug} />
-                : <AnnonseGuleholmen bransjeSlug={naering?.slug} variant="bred" />}
-            </div>
+            {(annonsor || visAdsense) && (
+              <div className={styles.seksjonAnnonseBred}>
+                {annonsor
+                  ? <Annonse annonsor={annonsor} variant="bred" bransjeSlug={naering?.slug} />
+                  : <AdSenseEnhet type="display" />}
+              </div>
+            )}
 
             {faq.length > 0 && (
               <div className={`${styles.boks} ${styles.seksjonFaq}`}>
@@ -559,14 +556,13 @@ export default function BedriftSide({ bedrift, relaterte, annonsor, kontekst }) 
                 </div>
               )}
             </div>
-            <div className={styles.seksjonAnnonse}>
-              {visToolsinvent
-                ? <AnnonseToolsinvent bransjeSlug={naering?.slug} />
-                : <AnnonseBww bransjeSlug={naering?.slug} />}
-              {annonsor && (
-                <Annonse annonsor={annonsor} variant="kompakt" bransjeSlug={naering?.slug} />
-              )}
-            </div>
+            {(annonsor || visAdsense) && (
+              <div className={styles.seksjonAnnonse}>
+                {annonsor
+                  ? <Annonse annonsor={annonsor} variant="kompakt" bransjeSlug={naering?.slug} />
+                  : <AdSenseEnhet type="display" />}
+              </div>
+            )}
           </aside>
         </div>
       </div>
